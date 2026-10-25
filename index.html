@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12131A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Valley Strengths — teach what you know in the Roaring Fork Valley. Equal always.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>Valley Strengths</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="ridge" aria-hidden="true"></div>
+
+  <header class="top">
+    <p class="mark">Roaring Fork</p>
+    <h1 class="title">Valley Strengths</h1>
+    <p class="tagline">Teach what you know · free inside the circle</p>
+  </header>
+
+  <p class="banner" role="note">Not medical advice.</p>
+
+  <nav class="nav" role="tablist" aria-label="Valley Strengths">
+    <button type="button" class="nav-btn on" data-view="home">Home</button>
+    <button type="button" class="nav-btn" data-view="offer">Offer</button>
+    <button type="button" class="nav-btn" data-view="need">Need</button>
+    <button type="button" class="nav-btn" data-view="hangs">Hangs</button>
+    <button type="button" class="nav-btn" data-view="valley">Valley</button>
+    <button type="button" class="nav-btn" data-view="you">You</button>
+  </nav>
+
+  <main>
+    <!-- HOME -->
+    <section id="view-home" class="view on" aria-label="Home">
+      <p class="eyebrow">What this is</p>
+      <h2 class="lead">A porch for the valley.</h2>
+      <p class="body">Rooted in the mental health and recovery world — that circle holds the rest of us. If you know something (music, trails, cooking, code, quiet focus), teach it for free to someone here. Front Range has meetup apps. We didn’t. Now we do.</p>
+      <ul class="pillars">
+        <li><strong>Offer</strong> — teach one strength</li>
+        <li><strong>Need</strong> — ask to learn one</li>
+        <li><strong>Hangs</strong> — open meetups, local</li>
+        <li><strong>Valley</strong> — libraries, parks, music rooms</li>
+      </ul>
+      <p class="soft">Too loud out there? One beat. Start small. Equal always.</p>
+      <div class="home-actions">
+        <button type="button" class="cta" data-goto="offer">Offer a strength</button>
+        <button type="button" class="cta ghost" data-goto="need">I want to learn</button>
+      </div>
+      <p class="home-stat" id="homeStat"></p>
+    </section>
+
+    <!-- OFFER -->
+    <section id="view-offer" class="view" aria-label="Offer a strength" hidden>
+      <p class="eyebrow">Teach</p>
+      <h2 class="lead">Offer a strength</h2>
+      <p class="body">Free inside the circle. Music for music. Trails for trails. Whatever you know.</p>
+      <form id="offerForm" class="card-form">
+        <label for="offerStrength">What I can teach</label>
+        <input id="offerStrength" type="text" maxlength="80" required placeholder="e.g. guitar, trail running, sober coffee talk">
+        <label for="offerNote">One line (optional)</label>
+        <textarea id="offerNote" rows="2" maxlength="200" placeholder="Evenings in Basalt · keep it simple"></textarea>
+        <label for="offerTown">Town</label>
+        <select id="offerTown" required></select>
+        <button type="submit" class="cta">Post offer</button>
+      </form>
+      <ul class="list" id="offerList" aria-label="Your offers and others on this phone"></ul>
+    </section>
+
+    <!-- NEED -->
+    <section id="view-need" class="view" aria-label="Need a strength" hidden>
+      <p class="eyebrow">Learn</p>
+      <h2 class="lead">Need a strength</h2>
+      <p class="body">Ask for one thing. Someone who offers may meet you halfway.</p>
+      <form id="needForm" class="card-form">
+        <label for="needStrength">What I want to learn</label>
+        <input id="needStrength" type="text" maxlength="80" required placeholder="e.g. music basics, meal prep, focus tricks">
+        <label for="needNote">One line (optional)</label>
+        <textarea id="needNote" rows="2" maxlength="200" placeholder="New to town · gentle pace"></textarea>
+        <label for="needTown">Town</label>
+        <select id="needTown" required></select>
+        <button type="submit" class="cta">Post need</button>
+      </form>
+      <ul class="list" id="needList" aria-label="Learning asks on this phone"></ul>
+    </section>
+
+    <!-- HANGS -->
+    <section id="view-hangs" class="view" aria-label="Meetups and open hangs" hidden>
+      <p class="eyebrow">Meet up</p>
+      <h2 class="lead">Open hangs</h2>
+      <p class="body">Coffee, walk, jam, quiet table. Date optional. Keep it porch.</p>
+      <form id="hangForm" class="card-form">
+        <label for="hangTitle">What’s the hang?</label>
+        <input id="hangTitle" type="text" maxlength="80" required placeholder="e.g. Saturday trail walk · sober coffee">
+        <label for="hangWhere">Where</label>
+        <input id="hangWhere" type="text" maxlength="80" required placeholder="e.g. Rio Grande Park · Basalt library patio">
+        <label for="hangWhen">When (optional)</label>
+        <input id="hangWhen" type="text" maxlength="60" placeholder="e.g. Sat 10am · or whenever">
+        <label for="hangTown">Town</label>
+        <select id="hangTown" required></select>
+        <button type="submit" class="cta">Post hang</button>
+      </form>
+      <ul class="list" id="hangList" aria-label="Open hangs on this phone"></ul>
+    </section>
+
+    <!-- VALLEY -->
+    <section id="view-valley" class="view" aria-label="Around the valley" hidden>
+      <p class="eyebrow">Around the valley</p>
+      <h2 class="lead">Public places</h2>
+      <p class="body">Libraries, parks, music rooms. Real spots. No crisis chrome — that comes later if Dad wants it.</p>
+      <div class="filter-row" id="valleyFilter" role="group" aria-label="Filter by town"></div>
+      <ul class="places" id="placeList"></ul>
+    </section>
+
+    <!-- YOU -->
+    <section id="view-you" class="view" aria-label="Your profile" hidden>
+      <p class="eyebrow">You</p>
+      <h2 class="lead">On this phone</h2>
+      <p class="body">Name and town stay here. No account. No cloud.</p>
+      <form id="profileForm" class="card-form">
+        <label for="profileName">Name or handle</label>
+        <input id="profileName" type="text" maxlength="40" placeholder="What people call you">
+        <label for="profileTown">Town</label>
+        <select id="profileTown"></select>
+        <button type="submit" class="cta">Save</button>
+      </form>
+      <p class="saved" id="profileSaved" hidden>Saved on this phone.</p>
+      <p class="soft foot">Equal always · Dad · Mom · Roaring Fork</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
